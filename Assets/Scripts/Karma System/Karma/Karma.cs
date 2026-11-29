@@ -67,14 +67,18 @@ namespace KarmaSystem
 
         private void OnEnable()
         {
-            // I need a listener with a callback
-            // onLevelGenerated.AddListener(A function here that);
-            // GameEvents.onKarmaChange +=
+            GameEvents.OnKarmaChange += KarmaTierChangedCallback;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnKarmaChange -= KarmaTierChangedCallback;
         }
 
         private void Start() { }
 
         private void Update() { }
+
         #endregion
 
         #region UNITY EVENT // DON'T NEED
@@ -168,6 +172,23 @@ namespace KarmaSystem
             }
         }
 
+        // ================ EDIT THESE ==================== //
+        public void KarmaTierChangedCallback(int tier, Karma.KarmaAlignment alignment)
+        {
+            Debug.Log(
+                "KarmaTierChangedCallback: Karma tier changed. Tier " + tier + " " + alignment
+            );
+        }
+
+        public void DisplayKarmaLeaning()
+        {
+            Debug.Log(GetCurrentKarmaLeaning);
+        }
+
+        public void DisplayKarmaTier()
+        {
+            Debug.Log($"Tier: {GetCurrentKarmaTier} {GetCurrentKarmaLeaning} ");
+        }
         #endregion
 
         #region GETTER FUNCTIONS
@@ -253,7 +274,7 @@ namespace KarmaSystem
 
         #endregion
 
-        #region CONTEXT MENU TESTS
+        #region CONTEXT MENU
 
         [ContextMenu("Test Good 100")]
         private void TestGood100()

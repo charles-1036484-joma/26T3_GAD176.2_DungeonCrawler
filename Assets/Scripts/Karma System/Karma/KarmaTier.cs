@@ -8,15 +8,15 @@ namespace KarmaSystem
     {
         public Karma karma;
 
-        private void OnEnable()
-        {
-            GameEvents.OnKarmaChange += KarmaTierChangedCallback;
-        }
+        // private void OnEnable()
+        // {
+        //     GameEvents.OnKarmaChange += KarmaTierChangedCallback;
+        // }
 
-        private void OnDisable()
-        {
-            GameEvents.OnKarmaChange -= KarmaTierChangedCallback;
-        }
+        // private void OnDisable()
+        // {
+        //     GameEvents.OnKarmaChange -= KarmaTierChangedCallback;
+        // }
 
         public void KarmaTierChangedCallback(int tier, Karma.KarmaAlignment alignment)
         {
