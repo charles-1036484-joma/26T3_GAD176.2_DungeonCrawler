@@ -36,50 +36,11 @@ public class StatsManager : MonoBehaviour
     public TextMeshProUGUI GoodKarmaUiText;
     public TextMeshProUGUI BadKarmaUiText;
 
-    // private void DisplayKarmaStats()
-    // {
-    //     Debug.Log(playerKarma.CurrentStatus);
-    // }
-
-    #region Karma Functions
-    public void UpdateGoodAct(Collision collision)
+    void UpdateBadKarma()
     {
-        // Add good karma to player
-        // playerKarma.AddGoodKarma(10);
-        // Adjust the good karma slider, add the value to the slider
-        // GoodSlider.value = playerKarma.;
-        // this just uses the get as the callback function, but i want to make the function it invokes more useful rather than just a get.
-        // playerKarma.onKarmaChanged.Invoke(
-        //     playerKarma.publicCurrentGoodKarmaValue,
-        //     playerKarma.CurrentStatus
-        // );
-        Destroy(collision.gameObject);
+        // playerKarma.AddKarma(Karma.KarmaAlignment.Evil, 50);
+        // BadSlider.value = playerKarma.GetCurrentKarmaValue;
     }
-
-    // public void UpdateBadAct(Collision collision)
-    // {
-    //     // playerKarma.AddBadKarma(10);
-    //     Debug.Log(BadSlider.value);
-    //     // BadSlider.value = playerKarma.publicCurrentBadKarmaValue;
-    //     // playerKarma.onKarmaChanged.Invoke(
-    //     //     playerKarma.publicCurrentGoodKarmaValue,
-    //     //     playerKarma.CurrentStatus
-    //     // );
-    //     Destroy(collision.gameObject);
-    // }
-
-    // public void UpdateBigBadAct(Collision collision)
-    // {
-    //     // playerKarma.AddBadKarma(30);
-    //     Debug.Log(BadSlider.value);
-    //     // BadSlider.value = playerKarma.publicCurrentBadKarmaValue;
-    //     // playerKarma.onKarmaChanged.Invoke(
-    //     //     playerKarma.publicCurrentGoodKarmaValue,
-    //     //     playerKarma.CurrentStatus
-    //     // );
-    //     Destroy(collision.gameObject);
-    // }
-    #endregion
 
     #region Unity Specific functions
     void Awake() { }
@@ -92,6 +53,10 @@ public class StatsManager : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update() { }
+    void Update()
+    {
+        
+        // playerKarma.AddKarma(Karma.KarmaAlignment.Evil, 50);
+    }
     #endregion
 }

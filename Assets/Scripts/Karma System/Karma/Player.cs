@@ -5,8 +5,8 @@ namespace KarmaSystem
 {
     public class Player : CharacterBaseClass
     {
-        private Karma playerKarma;
 
+        private Karma playerKarma;
         private KarmaTier playerKarmaTier;
 
         [SerializeField]
@@ -16,6 +16,18 @@ namespace KarmaSystem
         private StatsManager statsManager;
 
         protected Karma.KarmaAlignment alignment;
+
+        public override void DealDamage(int amount) { }
+
+        public override void TakeDamage(int amount)
+        {
+            health = Mathf.Clamp(health - amount, 0, maxHealth);
+        }
+
+        public override void Heal(int amount)
+        {
+            health = Mathf.Clamp(health + amount, 0, maxHealth);
+        }
 
         #region Unity specific functions
         void Awake()

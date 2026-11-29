@@ -77,6 +77,10 @@ mono_crash.*
 *.unitypackage.meta
 *.app
 
+# TextMesh Pro files
+/[Aa]ssets/TextMesh*Pro/
+/[Aa]ssets/TextMesh*Pro.meta
+
 # Crashlytics generated file
 crashlytics-build.properties
 

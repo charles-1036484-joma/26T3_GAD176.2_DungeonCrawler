@@ -2,33 +2,19 @@ using UnityEngine;
 
 namespace KarmaSystem
 {
-    public class CharacterBaseClass : MonoBehaviour
+    public abstract class CharacterBaseClass : MonoBehaviour
     {
         // Put what both Player and NPC should have in this base class
         [SerializeField]
-        private int maxHealth = 100;
+        protected int maxHealth;
 
         [SerializeField]
-        private int health = 100;
+        protected int health;
 
-        public void DealDamage(int amount) { }
+        public abstract void DealDamage(int amount);
 
-        public void TakeDamage(int amount)
-        {
-            health = Mathf.Clamp(health - amount, 0, maxHealth);
-        }
+        public abstract void TakeDamage(int amount);
 
-        public void Heal(int amount)
-        {
-            health = Mathf.Clamp(health + amount, 0, maxHealth);
-        }
-
-        #region UNITY SPECIFIC FUNCTIONS
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start() { }
-
-        // Update is called once per frame
-        void Update() { }
-        #endregion
+        public abstract void Heal(int amount);
     }
 }
