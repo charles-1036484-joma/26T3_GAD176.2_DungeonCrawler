@@ -23,3 +23,31 @@ Used GameEvents script to help maintain a central data base for all Events and A
 
 Enemy spawner needs to Subscribe and Add its methods to the onKarmaChanged event. 
 It does not have to do anything with the parameters but it can use them if it wants 
+
+
+// private void OnEnable()
+        // {
+        //     GameEvents.OnKarmaChange += KarmaTierChangedCallback;
+        // }
+
+        // private void OnDisable()
+        // {
+        //     GameEvents.OnKarmaChange -= KarmaTierChangedCallback;
+        // }
+
+        public void KarmaTierChangedCallback(int tier, Karma.KarmaAlignment alignment)
+        {
+            Debug.Log(
+                "KarmaTierChangedCallback: Karma tier changed. Tier " + tier + " " + alignment
+            );
+        }
+
+        public void DisplayKarmaLeaning()
+        {
+            Debug.Log(karma.GetCurrentKarmaLeaning);
+        }
+
+        public void DisplayKarmaTier()
+        {
+            Debug.Log($"Tier: {karma.GetCurrentKarmaTier} {karma.GetCurrentKarmaLeaning} ");
+        }

@@ -65,14 +65,15 @@ namespace KarmaSystem
 
         #region UNITY SPECIFIC FUNCTIONS
 
+        // =========== HERE IS WHERE I SUBSCRIBE TO LEVEL GENERATOR =========== //
         private void OnEnable()
         {
-            GameEvents.OnKarmaChange += KarmaTierChangedCallback;
+            // GameEvents.OnKarmaChange += LevelGeneratedCallback;
         }
 
         private void OnDisable()
         {
-            GameEvents.OnKarmaChange -= KarmaTierChangedCallback;
+            // GameEvents.OnKarmaChange -= LevelGeneratedCallback;
         }
 
         private void Start() { }
@@ -103,6 +104,21 @@ namespace KarmaSystem
 
 
         // I need a function to check if the Karma Tier has changed
+        private void LevelGeneratedCallback()
+        {
+            int currentKarmaTier = GetCurrentKarmaTier;
+            KarmaAlignment currentALignment = GetCurrentKarmaLeaning;
+
+            Debug.Log(
+                $"Level has been generated, annoying Karma Stats: "
+                    + "Karma Tier"
+                    + currentKarmaTier
+                    + " Karma Alignment: "
+                    + currentALignment
+            );
+
+
+        }
 
         public void AddKarma(KarmaAlignment alignment, int amount)
         {
@@ -139,7 +155,7 @@ namespace KarmaSystem
             );
 
             // Check if the karma tier has changed
-            // Pass the tier before (stored in the temp variable) and the alignmentBeforeAddingKarma as comparisons
+            // Pass the tier before (stored in the temp variable) and the alignmentBeforeAddingKarma as parameters
             CheckKarmaChange(tierBeforeAddingKarma, alignmentBeforeAddingKarma);
         }
 

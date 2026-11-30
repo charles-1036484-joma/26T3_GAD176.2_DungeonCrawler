@@ -18,9 +18,6 @@ public class StatsManager : MonoBehaviour
     private Player player;
 
     [SerializeField]
-    private int playerKarmaTier;
-
-    [SerializeField]
     private Karma playerKarma;
 
     [SerializeField]
@@ -30,7 +27,7 @@ public class StatsManager : MonoBehaviour
     private Slider GoodSlider;
 
     [SerializeField]
-    private Slider BadSlider;
+    private Slider EvilSlider;
 
     public TextMeshProUGUI playerLevelUiText;
     public TextMeshProUGUI GoodKarmaUiText;
@@ -39,7 +36,7 @@ public class StatsManager : MonoBehaviour
     void UpdateBadKarma()
     {
         // playerKarma.AddKarma(Karma.KarmaAlignment.Evil, 50);
-        // BadSlider.value = playerKarma.GetCurrentKarmaValue;
+        // EvilSlider.value = playerKarma.GetCurrentKarmaValue;
     }
 
     #region Unity Specific functions
@@ -49,7 +46,7 @@ public class StatsManager : MonoBehaviour
     void Start()
     {
         // DisplayKarmaStats();
-        playerLevelUiText.text = $"Level: {playerKarmaTier.ToString()}";
+        playerLevelUiText.text = $"Level: {playerKarma.GetCurrentKarmaTier.ToString()}";
     }
 
     // Update is called once per frame

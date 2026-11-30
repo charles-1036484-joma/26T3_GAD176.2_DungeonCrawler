@@ -5,17 +5,12 @@ namespace KarmaSystem
 {
     public class Player : CharacterBaseClass
     {
-
         private Karma playerKarma;
-        private KarmaTier playerKarmaTier;
+
+        private Karma.KarmaAlignment alignment;
 
         [SerializeField]
         private int playerJumpHeight;
-
-        [SerializeField]
-        private StatsManager statsManager;
-
-        protected Karma.KarmaAlignment alignment;
 
         public override void DealDamage(int amount) { }
 
@@ -34,7 +29,6 @@ namespace KarmaSystem
         {
             // I do not need these here.
             playerKarma = GetComponent<Karma>();
-            playerKarmaTier = GetComponent<KarmaTier>();
         }
 
         void Start()
@@ -47,15 +41,8 @@ namespace KarmaSystem
         // Update is called once per frame
         void Update()
         {
-            // if player touches red cube
-            // null check onKarmaChanged
-            // invoke RemoveKarma
-
-            /*
-                if player touches gold cube
-                    null check onKarmaChanged
-                    invoke AddKarma
-            */
+            // if player touches green cube
+            // AddKarma()
         }
 
         // ========== USE THIS FOR WHEN THE PLAYER SAVES A CHARACTER ==================
