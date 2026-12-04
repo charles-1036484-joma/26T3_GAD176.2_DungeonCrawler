@@ -7,8 +7,6 @@ namespace KarmaSystem
     {
         private Karma playerKarma;
 
-        private KarmaTier playerKarmaTier;
-
         [SerializeField]
         private int playerJumpHeight;
 
@@ -22,7 +20,6 @@ namespace KarmaSystem
         {
             // I do not need these here.
             playerKarma = GetComponent<Karma>();
-            playerKarmaTier = GetComponent<KarmaTier>();
         }
 
         void Start()
