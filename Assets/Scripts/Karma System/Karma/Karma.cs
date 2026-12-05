@@ -65,33 +65,20 @@ namespace KarmaSystem
 
         #region UNITY SPECIFIC FUNCTIONS
 
+        // =========== HERE IS WHERE I SUBSCRIBE TO LEVEL GENERATOR =========== //
         private void OnEnable()
         {
-            // I need a listener with a callback
-            // onLevelGenerated.AddListener(A function here that);
-            // GameEvents.onKarmaChange +=
+            // GameEvents.OnKarmaChange += LevelGeneratedCallback;
+        }
+
+        private void OnDisable()
+        {
+            // GameEvents.OnKarmaChange -= LevelGeneratedCallback;
         }
 
         private void Start() { }
 
         private void Update() { }
-        #endregion
-
-        #region UNITY EVENT // DON'T NEED
-
-        // I WILL NEED TO USE THESE FUNCTIONS LATER WHEN LISTENING TO PROXIMITY, THEY WORK BUT NOT FOR MY PURPOSE ATM
-        // #region Event Listener functions
-        // public void SubscribeToKarmaListener(UnityAction<int, KarmaAlignment> listener)
-        // {
-        //     onKarmaChanged.AddListener(listener);
-        //     Debug.Log("SubscribeToKarmaListener Called");
-        // }
-
-        // public void UnsubscribeFromKarmaListener(UnityAction<int, KarmaAlignment> listener)
-        // {
-        //     onKarmaChanged.RemoveListener(listener);
-        //     Debug.Log("UnsubscribeFromKarmaListener Called");
-        // }
 
         #endregion
 
@@ -99,6 +86,21 @@ namespace KarmaSystem
 
 
         // I need a function to check if the Karma Tier has changed
+        private void LevelGeneratedCallback()
+        {
+            int currentKarmaTier = GetCurrentKarmaTier;
+            KarmaAlignment currentALignment = GetCurrentKarmaLeaning;
+
+            Debug.Log(
+                $"Level has been generated, annoying Karma Stats: "
+                    + "Karma Tier"
+                    + currentKarmaTier
+                    + " Karma Alignment: "
+                    + currentALignment
+            );
+
+
+        }
 
         public void AddKarma(KarmaAlignment alignment, int amount)
         {
@@ -135,7 +137,7 @@ namespace KarmaSystem
             );
 
             // Check if the karma tier has changed
-            // Pass the tier before (stored in the temp variable) and the alignmentBeforeAddingKarma as comparisons
+            // Pass the tier before (stored in the temp variable) and the alignmentBeforeAddingKarma as parameters
             CheckKarmaChange(tierBeforeAddingKarma, alignmentBeforeAddingKarma);
         }
 
@@ -168,6 +170,23 @@ namespace KarmaSystem
             }
         }
 
+        // ================ EDIT THESE ==================== //
+        public void KarmaTierChangedCallback(int tier, Karma.KarmaAlignment alignment)
+        {
+            Debug.Log(
+                "KarmaTierChangedCallback: Karma tier changed. Tier " + tier + " " + alignment
+            );
+        }
+
+        public void DisplayKarmaLeaning()
+        {
+            Debug.Log(GetCurrentKarmaLeaning);
+        }
+
+        public void DisplayKarmaTier()
+        {
+            Debug.Log($"Tier: {GetCurrentKarmaTier} {GetCurrentKarmaLeaning} ");
+        }
         #endregion
 
         #region GETTER FUNCTIONS
@@ -178,24 +197,20 @@ namespace KarmaSystem
             get { return Mathf.Clamp(currentKarmaValue, pureEvilKarmaValue, pureGoodKarmaValue); }
         }
 
-        //public KarmaAlignment GetCurrentKarmaLeaning
-        //{
-        //    //get
-        //    //{
-        //    //    if (GetCurrentKarmaValue <= goodAlignmentThresholdZero)
-        //    //    {
-        //    //        if (GetCurrentKarmaValue < 0)
-        //    //        {
-        //    //            return KarmaAlignment.Evil;
-        //    //        }
-        //    //        else if (GetCurrentKarmaValue > 0)
-        //    //        {
-        //    //            return KarmaAlignment.Good;
-        //    //        }
-        //    //    }
-        //    //    return KarmaAlignment.Neutral;
-        //    //}
-        //}
+        public KarmaAlignment GetCurrentKarmaLeaning
+        {
+            get
+            {
+                if (GetCurrentKarmaValue < 0) // If Karma value is less than 0
+                {
+                    return KarmaAlignment.Evil;
+                }
+                else
+                {
+                    return KarmaAlignment.Good;
+                }
+            }
+        }
 
         // Function to Get Current Karma Tier
         public int GetCurrentKarmaTier
@@ -257,7 +272,7 @@ namespace KarmaSystem
 
         #endregion
 
-        #region CONTEXT MENU TESTS
+        #region CONTEXT MENU
 
         [ContextMenu("Test Good 100")]
         private void TestGood100()
