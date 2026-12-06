@@ -1,10 +1,14 @@
 
 using UnityEngine;
 using FloorPlacement;
+using UnityEngine.Events;
+using System;
+using KarmaSystem;
 
 
 public class WallPlacer : GeneratorScript
 {
+    
     // Subscribe to the floor generation event when the script is enabled.
     private void OnEnable()
     {
@@ -20,6 +24,7 @@ public class WallPlacer : GeneratorScript
     {
         UpdateWalls();
     }
+    
     // This method handles the wall generation logic.
     private void UpdateWalls()
     {
@@ -52,7 +57,7 @@ public class WallPlacer : GeneratorScript
         }
 
         // Randomly decide whether a wall should spawn.
-        bool spawnWall = Random.Range(0, 2) == 1;
+        bool spawnWall = UnityEngine.Random.Range(0, 2) == 1;
         // If spawnWall is true, instantiate the wall prefab at the current position and rotation of the WallPlacer.
         if (spawnWall)
         {
