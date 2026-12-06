@@ -20,9 +20,10 @@ namespace KarmaSystem
 
         void Start() { }
 
-        // Update is called once per frame
+       
         void Update()
         {
+            // Invoking the Level Builder event on space press
             if (Keyboard.current.spaceKey.isPressed)
             {
                 GameEvents.TriggerMazeComplete();
