@@ -1,5 +1,5 @@
-using KarmaSystem;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace KarmaSystem
 {
@@ -10,60 +10,24 @@ namespace KarmaSystem
         [SerializeField]
         private int playerJumpHeight;
 
-        [SerializeField]
-        private StatsManager statsManager;
-
         protected Karma.KarmaAlignment alignment;
 
         #region Unity specific functions
         void Awake()
         {
-            // I do not need these here.
             playerKarma = GetComponent<Karma>();
         }
 
-        void Start()
-        {
-            Debug.Log(playerKarma.GetCurrentKarmaValue);
-            Debug.Log(playerKarma.GetCurrentKarmaLeaning);
-            Debug.Log(playerKarma.GetCurrentKarmaTier);
-        }
+        void Start() { }
 
         // Update is called once per frame
         void Update()
         {
-            // if player touches red cube
-            // null check onKarmaChanged
-            // invoke RemoveKarma
-
-            /*
-                if player touches gold cube
-                    null check onKarmaChanged
-                    invoke AddKarma
-            */
+            if (Keyboard.current.spaceKey.isPressed)
+            {
+                GameEvents.TriggerMazeComplete();
+            }
         }
-
-        // ========== USE THIS FOR WHEN THE PLAYER SAVES A CHARACTER ==================
-        // private void OnCollisionEnter(Collision collision)
-        // {
-        //     if (collision.gameObject.tag == "GoodAct")
-        //     {
-        //         statsManager.UpdateGoodAct(collision);
-        //     }
-        //     if (collision.gameObject.tag == "BadAct")
-        //     {
-        //         statsManager.UpdateBadAct(collision);
-        //     }
-        //     if (collision.gameObject.tag == "BigBadAct")
-        //     {
-        //         statsManager.UpdateBigBadAct(collision);
-        //     }
-
-        //     if (collision.gameObject.tag == "Neutral")
-        //     {
-        //         return;
-        //     }
-        // }
         #endregion
     }
 }

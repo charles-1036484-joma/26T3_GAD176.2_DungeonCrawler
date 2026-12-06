@@ -10,12 +10,12 @@ namespace KarmaSystem
 
         private void OnEnable()
         {
-            GameEvents.OnKarmaChange += KarmaTierChangedCallback;
+            // GameEvents.OnKarmaChange += KarmaTierChangedCallback;
         }
 
         private void OnDisable()
         {
-            GameEvents.OnKarmaChange -= KarmaTierChangedCallback;
+            // GameEvents.OnKarmaChange -= KarmaTierChangedCallback;
         }
 
         public void KarmaTierChangedCallback(int tier, Karma.KarmaAlignment alignment)
@@ -33,13 +33,6 @@ namespace KarmaSystem
         public void DisplayKarmaTier()
         {
             Debug.Log($"Tier: {karma.GetCurrentKarmaTier} {karma.GetCurrentKarmaLeaning} ");
-        }
-
-        void Update()
-        {
-            // DisplayKarmaLeaning();
-            // DisplayKarmaTier();
-            // if (karma.onKarmaChange != null) { }
         }
     }
 }

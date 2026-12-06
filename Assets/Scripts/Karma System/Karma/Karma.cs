@@ -68,12 +68,12 @@ namespace KarmaSystem
         // =========== HERE IS WHERE I SUBSCRIBE TO LEVEL GENERATOR =========== //
         private void OnEnable()
         {
-            // GameEvents.OnKarmaChange += LevelGeneratedCallback;
+            GameEvents.onMazeComplete += LevelGeneratedCallback;
         }
 
         private void OnDisable()
         {
-            // GameEvents.OnKarmaChange -= LevelGeneratedCallback;
+            GameEvents.onMazeComplete -= LevelGeneratedCallback;
         }
 
         private void Start() { }
@@ -92,15 +92,14 @@ namespace KarmaSystem
             KarmaAlignment currentALignment = GetCurrentKarmaLeaning;
 
             Debug.Log(
-                $"Level has been generated, annoying Karma Stats: "
-                    + "Karma Tier"
+                $"Level has been generated, Karma Stats: "
+                    + "Karma Tier: "
                     + currentKarmaTier
                     + " Karma Alignment: "
                     + currentALignment
             );
-
-
         }
+
 
         public void AddKarma(KarmaAlignment alignment, int amount)
         {
